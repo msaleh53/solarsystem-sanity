@@ -1,0 +1,28 @@
+---
+import {imageUrl} from '../lib/image'
+import type {SanityImage as SanityImageType} from '../lib/types'
+
+interface Props {
+  image?: SanityImageType
+  width?: number
+  height?: number
+  class?: string
+}
+
+const {image, width = 800, height, class: className} = Astro.props
+const src = imageUrl(image, {width, height})
+const alt = image?.alt ?? ''
+---
+
+{
+  src ? (
+    <img
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading="lazy"
+      class={className}
+    />
+  ) : null
+}

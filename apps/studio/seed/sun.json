@@ -1,0 +1,24 @@
+{
+  "_id": "celestialBody-sun",
+  "_type": "celestialBody",
+  "name": "Sun",
+  "slug": {
+    "_type": "slug",
+    "current": "sun"
+  },
+  "bodyKind": "star",
+  "sortOrder": 0,
+  "summary": "The Sun is the star at the center of our Solar System. It is a nearly perfect ball of hot plasma whose gravity holds the planets, moons, and smaller bodies in orbit.",
+  "facts": {
+    "_type": "celestialBodyFacts",
+    "classification": "G-type main-sequence star",
+    "diameterKm": 1392700,
+    "massSolarMasses": 1,
+    "surfaceGravityMs2": 274,
+    "rotationPeriodHours": 609.12,
+    "axialTiltDegrees": 7.25,
+    "knownMoonCount": 0,
+    "atmosphere": "Photosphere, chromosphere, and corona",
+    "composition": "Roughly 73% hydrogen and 25% helium by mass, with trace heavier elements."
+  }
+}

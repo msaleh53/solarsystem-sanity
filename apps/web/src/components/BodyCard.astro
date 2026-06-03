@@ -1,0 +1,85 @@
+---
+import SanityImage from './SanityImage.astro'
+import FactsList from './FactsList.astro'
+import {getBodyKindLabel} from '../lib/facts'
+import {imageUrl} from '../lib/image'
+import type {CelestialBody} from '../lib/types'
+
+interface Props {
+  body: CelestialBody
+}
+
+const {body} = Astro.props
+const kindLabel = getBodyKindLabel(body.bodyKind)
+const isMoon = body.bodyKind === 'moon'
+---
+
+<article
+  id={body.slug}
+  class:list={[
+    'scroll-mt-24 rounded-2xl border border-slate-800 bg-slate-900/40 p-6 shadow-xl backdrop-blur-sm',
+    isMoon && 'ml-4 border-l-4 border-l-indigo-500/50 sm:ml-8',
+  ]}
+>
+  <header class="flex flex-wrap items-start justify-between gap-4">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-widest text-indigo-400">{kindLabel}</p>
+      <h2 class="mt-1 text-2xl font-bold text-white">
+        <a href={`/bodies/${body.slug}`} class="transition-colors hover:text-indigo-300">
+          {body.name}
+        </a>
+      </h2>
+      {
+        body.parentBody && (
+          <p class="mt-1 text-sm text-slate-400">
+            Orbits <span class="text-slate-300">{body.parentBody.name}</span>
+          </p>
+        )
+      }
+    </div>
+  </header>
+
+  {
+    body.summary && (
+      <p class="mt-4 text-base leading-relaxed text-slate-300">{body.summary}</p>
+    )
+  }
+
+  <SanityImage
+    image={body.heroImage}
+    width={1200}
+    height={675}
+    class="mt-6 aspect-video w-full rounded-xl object-cover"
+  />
+
+  <FactsList facts={body.facts} />
+
+  {
+    body.gallery && body.gallery.length > 0 && (
+      <section class="mt-8">
+        <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-400">Gallery</h3>
+        <ul class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {body.gallery.map((item) => {
+            const src = imageUrl(item.image, {width: 600, height: 400})
+            if (!src) return null
+            return (
+              <li class="overflow-hidden rounded-lg border border-slate-800">
+                <img
+                  src={src}
+                  alt={item.image?.alt ?? item.caption ?? body.name}
+                  width={600}
+                  height={400}
+                  loading="lazy"
+                  class="aspect-[3/2] w-full object-cover"
+                />
+                {item.caption && (
+                  <p class="px-3 py-2 text-xs text-slate-400">{item.caption}</p>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+    )
+  }
+</article>
